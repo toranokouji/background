@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>走ると背景が動く！</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-image: url('road.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      transition: background-position 0.1s linear;
+    }
+  </style>
+</head>
+<body>
+<script>
+  let posX = 50;
+
+  if (window.DeviceMotionEvent) {
+    window.addEventListener('devicemotion', function(event) {
+      const acc = event.accelerationIncludingGravity;
+      const speed = Math.abs(acc.x) + Math.abs(acc.y) + Math.abs(acc.z);
+
+      if (speed > 20) { // 走ってると判断するしきい値（調整可能）
+        posX += 1;
+        document.body.style.backgroundPosition = `${posX}% center`;
+      }
+    });
+  } else {
+    alert("このデバイスは加速度センサーに対応していません。");
+  }
+</script>
+</body>
+</html>
